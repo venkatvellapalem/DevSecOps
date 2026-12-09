@@ -1,21 +1,7 @@
-# PDF exports
+# PDF Exports
 
-`DevSecOps_Secure_Pipeline.pdf` — the deck, for presenting on a machine without
-PowerPoint, and for sharing with anyone who will not open a `.pptx`.
+[`DevSecOps_Secure_Pipeline.pdf`](DevSecOps_Secure_Pipeline.pdf) is the PDF version of the presentation for viewing and sharing without PowerPoint.
 
-The four Word documents are **not** exported here. Word's COM automation is
-unreliable on this machine: it answers `ComputeStatistics` without trouble but
-hangs indefinitely on `ExportAsFixedFormat`, and left stale `WINWORD` processes
-behind on every attempt. Rather than ship a half-working script, export them from
-Word directly:
+The Word teaching materials are available in the [parent directory](../README.md). To create PDFs of those documents, open each file in Word and choose **File > Export > Create PDF/XPS**.
 
-**File → Export → Create PDF/XPS**
-
-To regenerate the deck PDF with PowerPoint COM (this one does work):
-
-```powershell
-$pp = New-Object -ComObject PowerPoint.Application
-$pres = $pp.Presentations.Open("...\DevSecOps_Secure_Pipeline.pptx", $true, $false, $false)
-$pres.SaveAs("...\pdf\DevSecOps_Secure_Pipeline.pdf", 32)
-$pres.Close(); $pp.Quit()
-```
+To refresh the presentation PDF, open `DevSecOps_Secure_Pipeline.pptx` in PowerPoint and export it as PDF. Review page layout and content after exporting.
