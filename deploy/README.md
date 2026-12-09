@@ -1,8 +1,8 @@
 # Deploying on-prem
 
 The pipeline builds and scans in CI; the on-prem host only ever **pulls the
-artifact CI approved**. It never builds the image it runs — otherwise you would
-be scanning one thing and running another, and the gates would be theatre.
+artifact CI approved**. It never builds the image it runs :  otherwise you would
+be scanning one thing and running another, which would break the link between scanning and deployment.
 
 ## Why pull, and not a self-hosted runner
 
@@ -17,7 +17,7 @@ accepts no code from outside.
 ## Quick start
 
 ```bash
-# public package — no docker login needed
+# public package :  no docker login needed
 ./deploy/update.sh <git-sha>        # e.g. the sha of a green pipeline run
 docker compose -f deploy/docker-compose.yml ps
 curl http://localhost:5000/         # {"service":"bcssl-devsecops-demo","status":"ok"}
@@ -45,7 +45,7 @@ host deploying ghcr.io/venkatvellapalem/devsecops@sha256:de04549f1f8ecd…
 ```
 
 The previous digest is kept in `/var/lib/devsecops/previous`. Roll back **on the
-digest**, not by rebuilding an older commit — a rebuild produces different bytes
+digest**, not by rebuilding an older commit :  a rebuild produces different bytes
 that no gate has seen.
 
 ## Re-running is safe
@@ -80,7 +80,7 @@ sudo systemctl enable --now devsecops-update.timer
 ```
 
 For real push-to-deploy without a public-repo runner, point the timer at a
-*specific, immutable* tag and have CI write that tag after the gates pass — do
+*specific, immutable* tag and have CI write that tag after the gates pass :  do
 not have the host resolve `latest`.
 
 ## Container hardening applied
