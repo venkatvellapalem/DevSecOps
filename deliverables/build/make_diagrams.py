@@ -284,7 +284,7 @@ def architecture():
 
     # plane 3
     rrect(d, (860, 800, 1950, 880), 16, GREEN_BG, "#A7F3D0", 3)
-    d.text((1405, 840), "GHCR  —  the warehouse for approved images", font=f(26, True),
+    d.text((1405, 840), "GHCR  -  the warehouse for approved images", font=f(26, True),
            fill=GREEN, anchor="mm")
 
     # host

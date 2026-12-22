@@ -165,7 +165,7 @@ def build():
     text(s, Inches(1.0), Inches(4.75), Inches(11.3), Inches(1.0),
          [[("Six automated gates  ·  one locked door  ·  verifiable proof",
             {"size": 17, "color": RGBColor(0xCB, 0xD5, 0xE1)})],
-          [("BCSSL Cybersecurity Lab Series — Project 15", {"size": 14, "color": RGBColor(0x94, 0xA3, 0xB8)})]],
+          [("BCSSL Cybersecurity Lab Series - Project 15", {"size": 14, "color": RGBColor(0x94, 0xA3, 0xB8)})]],
          space_after=6)
     notes(s, "Open with the outcome, not the technology. One sentence: every time we push code, "
              "six automated checks run, and if any one fails the release is physically impossible. "
@@ -179,7 +179,7 @@ def build():
         ("Old way:  ", "write code, build it, ship it. If it had a flaw, you found out from a customer."),
         ("The cost curve:  ", "a bug caught at your keyboard costs minutes. The same bug in production costs an incident call, a patch, and trust."),
         ("Why nobody fixes it:  ", "security reviews happen at the end, when the release is already built and everyone is tired."),
-        ("The fix:  ", "move the checks to the cheapest possible moment — the moment you push."),
+        ("The fix:  ", "move the checks to the cheapest possible moment - the moment you push."),
     ])
     callout(s, "THE ONE IDEA", "A gate is not a report someone reads later. It is a locked door wired to the checks. "
                                "Nobody has to remember anything.", label_color=RED)
@@ -198,10 +198,10 @@ def build():
     s.shapes.add_picture(os.path.join(DIAG, "pipeline.png"), Inches(0.57), Inches(2.1), width=w, height=h)
     callout(s, "IN PLAIN WORDS",
             "Every push runs six inspectors. Each one either stamps the build or slams the gate. "
-            "The gate is wired to all six — so a failure on the left makes the release impossible on the right.",
+            "The gate is wired to all six - so a failure on the left makes the release impossible on the right.",
             y=Inches(4.9))
     footer(s, nxt())
-    notes(s, "Walk left to right once, naming each stage in one breath. Do not explain any of them yet — "
+    notes(s, "Walk left to right once, naming each stage in one breath. Do not explain any of them yet - "
              "the next slides do that. Land on the barrier: that dashed line is the whole security control. "
              "If asked 'what if someone ignores it', the answer is on the next slides: they cannot, it is the "
              "dependency graph.")
@@ -216,15 +216,15 @@ def build():
 
     # --------------------------------------------------------------- 5. hadolint
     s = blank(prs)
-    header(s, "Gate 1 — hadolint", "lint the recipe before you turn on the oven", BLUE)
+    header(s, "Gate 1 - hadolint", "lint the recipe before you turn on the oven", BLUE)
     bullets(s, [
-        ("What it is:  ", "a linter for your Dockerfile — the recipe that builds the container."),
+        ("What it is:  ", "a linter for your Dockerfile - the recipe that builds the container."),
         ("Named:  ", "\"Hado\" from Docker's lineage + \"lint\", meaning to pick fluff off code."),
         ("Catches:  ", "DL3002 (the container runs as root), DL3007 (an unpinned base image)."),
         ("Why it earns its place:  ", "it runs in parallel with the build, so a bad recipe fails in five seconds instead of after a two-minute build."),
     ])
     callout(s, "ANALOGY", "Checking a cake recipe before turning the oven on. If it says \"bake at 5000 degrees\", "
-                          "you want to know that now — not after the kitchen is on fire.", label_color=BLUE)
+                          "you want to know that now - not after the kitchen is on fire.", label_color=BLUE)
     footer(s, nxt())
     notes(s, "The security point: a container running as root means if someone gets in, they are already "
              "the superuser. That is a one-line fix in the Dockerfile that prevents a whole class of escalation. "
@@ -233,31 +233,31 @@ def build():
 
     # ------------------------------------------------------------------- 6. SAST
     s = blank(prs)
-    header(s, "Gate 2 — sast (Bandit)", "flaws in the code you wrote", BLUE)
+    header(s, "Gate 2 - sast (Bandit)", "flaws in the code you wrote", BLUE)
     bullets(s, [
-        ("Stands for:  ", "Static Application Security Testing. \"Static\" means the code is not running — it is read like an essay."),
-        ("Catches:  ", "dangerous patterns in your own source — shell=True, eval, unsafe deserialisation."),
+        ("Stands for:  ", "Static Application Security Testing. \"Static\" means the code is not running - it is read like an essay."),
+        ("Catches:  ", "dangerous patterns in your own source - shell=True, eval, unsafe deserialisation."),
         ("Found here:  ", "B602 in run 1. A URL parameter flowed straight into a system shell, so ?cmd=... was remote code execution."),
         ("The key limit:  ", "a library scanner cannot find these. The flaw is in a line you typed."),
     ])
-    callout(s, "ANALOGY", "An English teacher marking your essay with a red pen — spotting forbidden constructions "
+    callout(s, "ANALOGY", "An English teacher marking your essay with a red pen - spotting forbidden constructions "
                           "without ever reading the essay aloud.", label_color=BLUE)
     footer(s, nxt())
     notes(s, "This is the gate that catches the bugs you personally wrote. Emphasise the concrete finding: "
              "a request parameter reaching a shell is not theoretical, it is remote code execution, and it takes "
-             "one careless line. Then flag the limit honestly — this gate cannot see your libraries, which is "
+             "one careless line. Then flag the limit honestly - this gate cannot see your libraries, which is "
              "exactly why the next gate exists.")
 
     # -------------------------------------------------------------------- 7. SCA
     s = blank(prs)
-    header(s, "Gate 3 — sca (pip-audit)", "flaws in the code you borrowed", BLUE)
+    header(s, "Gate 3 - sca (pip-audit)", "flaws in the code you borrowed", BLUE)
     bullets(s, [
-        ("Stands for:  ", "Software Composition Analysis — what your software is composed of."),
+        ("Stands for:  ", "Software Composition Analysis - what your software is composed of."),
         ("Catches:  ", "known CVEs in third-party packages, resolved from requirements.txt."),
         ("Found here:  ", "74 vulnerabilities across 8 packages, including a requests version that leaks your credentials on a redirect."),
         ("The point:  ", "your own code can be flawless and this still fires. You do not control the supply chain."),
     ])
-    callout(s, "ANALOGY", "You did not grow the lettuce — you bought it. This inspector checks the barcode against "
+    callout(s, "ANALOGY", "You did not grow the lettuce - you bought it. This inspector checks the barcode against "
                           "the national recall list before it goes in the salad.", label_color=BLUE)
     footer(s, nxt())
     notes(s, "The CVE to name: requests 2.19.1 fails to strip the Authorization header when a site redirects you "
@@ -267,10 +267,10 @@ def build():
 
     # --------------------------------------------------------------- 8. gitleaks
     s = blank(prs)
-    header(s, "Gate 4 — gitleaks", "the secrets you committed", RED)
+    header(s, "Gate 4 - gitleaks", "the secrets you committed", RED)
     bullets(s, [
         ("Catches:  ", "API keys, tokens and passwords sitting in files or commit history."),
-        ("Why it is essential:  ", "nothing else here reads values. SAST reads patterns, SCA reads version numbers, Trivy reads packages — an AWS key in a config file slides past all three."),
+        ("Why it is essential:  ", "nothing else here reads values. SAST reads patterns, SCA reads version numbers, Trivy reads packages - an AWS key in a config file slides past all three."),
         ("Found here:  ", "a planted test secret failed the gate and blocked the release, and the notification fired."),
         ("Redaction matters:  ", "the scanner redacts the secret in its own output, so the CI log does not become the leak."),
     ])
@@ -284,17 +284,17 @@ def build():
 
     # ------------------------------------------------------------ 9. image scan
     s = blank(prs)
-    header(s, "Gate 5 — image-scan (Trivy)", "the finished artifact", AMBER)
+    header(s, "Gate 5 - image-scan (Trivy)", "the finished artifact", AMBER)
     bullets(s, [
-        ("Inspects:  ", "the assembled container — OS packages, language packages, and everything the base image dragged in."),
+        ("Inspects:  ", "the assembled container - OS packages, language packages, and everything the base image dragged in."),
         ("Why it is different:  ", "it is the only gate that sees the object you actually ship, rather than the inputs to it."),
         ("Configured carefully:  ", "only fixable findings fail it (ignore-unfixed), because 44 unfixable operating-system CVEs would make the gate permanently red."),
-        ("Found here:  ", "in run 2 it failed while sca passed — the CVEs were in the base image, invisible to the dependency scanner."),
+        ("Found here:  ", "in run 2 it failed while sca passed - the CVEs were in the base image, invisible to the dependency scanner."),
     ])
-    callout(s, "ANALOGY", "Airport baggage X-ray. The officer does not read your packing list — the suitcase goes "
+    callout(s, "ANALOGY", "Airport baggage X-ray. The officer does not read your packing list - the suitcase goes "
                           "through the machine and they see what is physically inside.", label_color=AMBER)
     footer(s, nxt())
-    notes(s, "Pause on the ignore-unfixed decision — it is the most opinionated choice in the project. Without it "
+    notes(s, "Pause on the ignore-unfixed decision - it is the most opinionated choice in the project. Without it "
              "the gate is red on every commit forever, and a gate that is always red gets ignored. That is worse "
              "than no gate. The principle: fail on what the team can actually fix.")
 
@@ -308,10 +308,10 @@ def build():
 
     # ---------------------------------------------------------- 11. deploy + notify
     s = blank(prs)
-    header(s, "Deploy is not a gate — it is the treasure", "plus the alarm that fires when a gate shuts", GREEN)
+    header(s, "Deploy is not a gate - it is the treasure", "plus the alarm that fires when a gate shuts", GREEN)
     bullets(s, [
         ("deploy:  ", "publishes the approved image to GHCR. It declares all six gates in needs:, so GitHub will not start it unless every one succeeded."),
-        ("notify:  ", "the inverse — if: failure(). Silent when everything is green, fires the moment something is blocked."),
+        ("notify:  ", "the inverse - if: failure(). Silent when everything is green, fires the moment something is blocked."),
         ("Why notify matters:  ", "without it a red run just sits there until somebody happens to look. It writes a per-gate table and can post to Slack."),
         ("The separation:  ", "the reusable workflow produces a scanned image; only the repository knows where its own image belongs."),
     ])
@@ -320,7 +320,7 @@ def build():
     footer(s, nxt())
     notes(s, "Common question: 'what if someone merges anyway?' Answer: merging does not publish. The deploy job "
              "only runs on main, and only if all six gates pass. A bad merge leaves you with a green repository "
-             "and no new published image — which is exactly the outcome you want. To bypass it you would have to "
+             "and no new published image - which is exactly the outcome you want. To bypass it you would have to "
              "edit the workflow, which is itself a reviewed commit.")
 
     # -------------------------------------------------------------- 12. provenance
@@ -344,7 +344,7 @@ def build():
     header(s, "Run 2 is the slide that matters", "sca green, image-scan red, same commit", AMBER)
     bullets(s, [
         ("What happened:  ", "we patched requirements.txt. The dependency gate went green and we expected everything to follow."),
-        ("What actually happened:  ", "Trivy still failed — it found CVEs in wheel and jaraco.context, which ship inside the base image."),
+        ("What actually happened:  ", "Trivy still failed - it found CVEs in wheel and jaraco.context, which ship inside the base image."),
         ("Why it could not be caught elsewhere:  ", "those packages appear nowhere in requirements.txt. The dependency scanner is structurally blind to them."),
         ("What it proves:  ", "the gates catch disjoint failure classes. One scanner would have shipped this."),
     ])
@@ -403,7 +403,7 @@ def build():
 
     # ---------------------------------------------------------- 17. defects found
     s = blank(prs)
-    header(s, "We did not just follow the brief — we audited it", "ten defects found by running it, not reading it", RED)
+    header(s, "We did not just follow the brief - we audited it", "ten defects found by running it, not reading it", RED)
     bullets(s, [
         ("Two gates could never pass.  ", "The spec's Trivy config failed on 44 unfixable operating-system CVEs, and its Bandit config tripped on its own sample code."),
         ("One rubric item was unwinnable.  ", "The brief plants a vulnerable dependency for SCA but nothing for SAST, so \"demonstrably functional SAST gate\" could never be shown."),
@@ -415,7 +415,7 @@ def build():
     footer(s, nxt())
     notes(s, "This slide is about judgement, not tooling. Anyone can run a scanner; noticing that the supplied "
              "configuration can never pass is the actual skill. Frame it as 'we verified the controls work' rather "
-             "than 'the brief was wrong' — you tested the gate by proving it can fail.")
+             "than 'the brief was wrong' - you tested the gate by proving it can fail.")
 
     # ------------------------------------------------------------- 18. honesty
     s = blank(prs)
@@ -424,7 +424,7 @@ def build():
         ("Runtime attacks.  ", "A clean image can still be exploited while running. This is a build-time check, not a firewall and not monitoring."),
         ("Logic flaws.  ", "Broken access control and business-logic abuse look perfectly fine to a pattern matcher."),
         ("Configuration drift.  ", "Nothing here enforces that production matches the repository."),
-        ("Time.  ", "The vulnerability database changes continuously. The same commit can pass today and fail next month with no code change — run 2 proved it."),
+        ("Time.  ", "The vulnerability database changes continuously. The same commit can pass today and fail next month with no code change - run 2 proved it."),
     ])
     callout(s, "WHY VOLUNTEER THIS", "A green pipeline is a statement about a moment, not a guarantee. "
                                      "Being caught not knowing that reads far worse than saying it first.", label_color=MUTED)
@@ -437,7 +437,7 @@ def build():
     s = blank(prs)
     header(s, "Running it on our own hardware", "pull-based, pinned by digest", GREEN)
     bullets(s, [
-        ("Deploy by digest, not by tag.  ", "latest is mutable — pulling it an hour later can hand you different bytes than the ones that were scanned."),
+        ("Deploy by digest, not by tag.  ", "latest is mutable - pulling it an hour later can hand you different bytes than the ones that were scanned."),
         ("Pull, do not push.  ", "The host polls the registry. No inbound port, and no self-hosted runner."),
         ("Why not a self-hosted runner:  ", "this repository is public, and a runner executes workflow code from any fork's pull request."),
         ("Rollback is a digest.  ", "./deploy/update.sh --rollback returns to the previous image in seconds, without rebuilding anything."),
@@ -462,13 +462,13 @@ def build():
          [[(l, {"size": 14, "color": RGBColor(0x7D, 0xD3, 0xFC) if i < 3 else RGBColor(0x94, 0xA3, 0xB8)})]
           for i, l in enumerate(code)], space_after=2)
     bullets(s, [
-        ("Verified.  ", "Tested from a separate repository with an unrelated app — it found B602 in their code, 40 dependency CVEs, and fixable image CVEs."),
+        ("Verified.  ", "Tested from a separate repository with an unrelated app - it found B602 in their code, 40 dependency CVEs, and fixable image CVEs."),
         ("Portable because  ", "the github context comes from the caller, so checkout pulls their code, not ours."),
     ], y=Inches(4.35), size=16)
-    callout(s, "THE TRAP", "GITHUB_TOKEN permissions do not cross a workflow boundary — a caller wanting to push "
+    callout(s, "THE TRAP", "GITHUB_TOKEN permissions do not cross a workflow boundary - a caller wanting to push "
                            "must grant packages: write itself.", y=Inches(5.75), label_color=RED)
     footer(s, nxt())
-    notes(s, "The 12-line claim is not aspirational, it is measured — see the target repository. The trap is the "
+    notes(s, "The 12-line claim is not aspirational, it is measured - see the target repository. The trap is the "
              "thing that costs people an afternoon: a reusable workflow gets the caller's token permissions, and "
              "those permissions are not inherited, so the caller has to opt in explicitly.")
 
@@ -479,9 +479,9 @@ def build():
         ("CI / CD", "automatically build and ship on every push"),
         ("SAST", "scan the source you wrote"),
         ("SCA", "scan the dependencies you consumed"),
-        ("artifact", "the built thing — here, a container image"),
+        ("artifact", "the built thing - here, a container image"),
         ("digest", "a fingerprint of exact bytes; two images sharing one are identical"),
-        ("registry", "the warehouse images live in — GHCR"),
+        ("registry", "the warehouse images live in - GHCR"),
         ("immutable", "built once, then never modified, only promoted"),
         ("provenance", "proof an artifact is the one that was checked"),
         ("shift left", "move a check earlier, where it is cheap"),
@@ -489,7 +489,7 @@ def build():
         ("least privilege", "grant only the access actually needed"),
     ]
     paras = [[(f"{a}", {"bold": True, "color": INK, "size": 15}),
-              (f"   —   {b}", {"color": MUTED, "size": 15})] for a, b in terms]
+              (f"   -   {b}", {"color": MUTED, "size": 15})] for a, b in terms]
     text(s, Inches(0.85), Inches(1.8), Inches(11.6), Inches(4.9), paras, space_after=7)
     footer(s, nxt())
     notes(s, "Do not read this slide aloud. Say 'these are all defined in the handout' and move on. It exists so "
@@ -512,7 +512,7 @@ def build():
     text(s, Inches(1.0), Inches(6.1), Inches(11.3), Inches(0.6),
          [[("Questions?", {"size": 22, "bold": True, "color": BLUE})]], space_after=0)
     notes(s, "Close on the sentence, not the technology: a gate people route around is worse than no gate. "
-             "Then offer the three things a sceptical audience will want — the failing run, the passing run, and "
+             "Then offer the three things a sceptical audience will want - the failing run, the passing run, and "
              "the dashboard. Have those URLs ready to paste into chat.")
 
     prs.save(OUT)

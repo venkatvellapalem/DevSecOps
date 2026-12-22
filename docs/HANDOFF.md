@@ -30,7 +30,7 @@ what this does not catch.
 ## 2. The 30-second version for a manager
 
 > "Every time we push code, six automated checks run. If any one of them fails,
-> the release is physically impossible — not discouraged, not flagged for
+> the release is physically impossible - not discouraged, not flagged for
 > review, impossible. We have before-and-after evidence: a run where three
 > checks failed and nothing shipped, and a run where everything passed and it
 > did. The whole pipeline is in version control and auditable."
@@ -43,7 +43,7 @@ Then open the dashboard.
 
 Six things happen, in order, every time you push to `main`.
 
-### Step 1 — build
+### Step 1 - build
 
 Docker reads `app/Dockerfile` and assembles a **container image**: your code
 plus a Python runtime, frozen into one file. This is what will eventually run.
@@ -52,7 +52,7 @@ plus a Python runtime, frozen into one file. This is what will eventually run.
 dependencies, then copies only the result into a clean second stage. Compilers
 and build tools never end up in the thing you ship.
 
-### Step 2 — hadolint
+### Step 2 - hadolint
 
 Lints the Dockerfile itself. Catches the container equivalent of leaving your
 keys in the door: running as root (`DL3002`), using an unpinned base image
@@ -61,19 +61,19 @@ keys in the door: running as root (`DL3002`), using an unpinned base image
 Runs *in parallel* with the build, so a bad Dockerfile fails in seconds rather
 than after a two-minute image build.
 
-### Step 3 — sast (Bandit)
+### Step 3 - sast (Bandit)
 
 **S**tatic **A**pplication **S**ecurity **T**esting. Reads your source code and
-flags dangerous patterns — `shell=True`, `eval`, unsafe deserialisation.
+flags dangerous patterns - `shell=True`, `eval`, unsafe deserialisation.
 
 This catches flaws **you wrote**. A tool that checks your libraries cannot find
 these, because the flaw is in a line you typed.
 
 In run 1 it caught `B602`: a request parameter flowing into a shell. That is
-remote code execution — someone could pass `?cmd=whatever` and run commands on
+remote code execution - someone could pass `?cmd=whatever` and run commands on
 your server.
 
-### Step 4 — sca (pip-audit)
+### Step 4 - sca (pip-audit)
 
 **S**oftware **C**omposition **A**nalysis. Reads your dependency list and
 compares every package against a database of known vulnerabilities.
@@ -82,29 +82,29 @@ This catches flaws **you consumed**. Your code can be perfect and this still
 fires. In run 1 it found **74 vulnerabilities across 8 packages**, including a
 `requests` version that leaks your password to any site you redirect to.
 
-### Step 5 — gitleaks
+### Step 5 - gitleaks
 
-Scans for secrets you accidentally committed — API keys, tokens, passwords.
+Scans for secrets you accidentally committed - API keys, tokens, passwords.
 
 **Nothing else here covers this.** Bandit reads code patterns. pip-audit reads
 version numbers. Trivy reads packages. An AWS key sitting in a config file
 passes all three silently. This was proven: a planted secret made this gate
 fail and blocked the release.
 
-### Step 6 — image-scan (Trivy)
+### Step 6 - image-scan (Trivy)
 
 Scans the finished image. This is the only gate that sees the actual object
-you ship — operating system packages, language packages, and everything a
+you ship - operating system packages, language packages, and everything a
 base image dragged in.
 
 This one is subtle. In run 2, the dependency gate went green but this gate
 stayed red on the same commit. Trivy found vulnerabilities in `wheel` and
-`jaraco.context` **inside the base image** — packages that appear nowhere in
+`jaraco.context` **inside the base image** - packages that appear nowhere in
 `requirements.txt`. The dependency scanner structurally could not see them.
 
 That is why you have six gates and not one.
 
-### And then — deploy
+### And then - deploy
 
 Publishes the image to a registry (GHCR), tagged with the commit.
 
@@ -138,7 +138,7 @@ Open the dashboard: **https://venkatvellapalem.github.io/DevSecOps/**
 **2. Open the failing run.**
 https://github.com/venkatvellapalem/DevSecOps/actions/runs/36563555891
 
-> "This is a real run from this repo. Three gates failed. Look at `deploy` —
+> "This is a real run from this repo. Three gates failed. Look at `deploy` -
 > it says **skipped**. The image was never published. Nobody had to notice
 > anything; it simply could not happen."
 
@@ -150,18 +150,18 @@ Click the red `sast` job, show `B602 - subprocess call with shell=True` at
 **3. Open the passing run.**
 https://github.com/venkatvellapalem/DevSecOps/actions/runs/36565013983
 
-> "Same pipeline, after the fixes. All six green. And here —"
+> "Same pipeline, after the fixes. All six green. And here -"
 
 Point at the run summary line showing `Pushed ghcr.io/venkatvellapalem/devsecops:3c4ee7a4...`
 
-> "— the image was published, at a specific fingerprint. The container we run
+> "- the image was published, at a specific fingerprint. The container we run
 > is provably the container that was scanned."
 
 **4. The part that shows you understand it.** Show run 2
 (https://github.com/venkatvellapalem/DevSecOps/actions/runs/36564538965):
 
 > "This is the run people find interesting. `sca` is green, `image-scan` is
-> still red, same commit. Those two gates are not redundant — Trivy found
+> still red, same commit. Those two gates are not redundant - Trivy found
 > vulnerabilities in the base image that the dependency scanner cannot see.
 > That's why you can't just run one scanner and call it secure."
 
@@ -170,7 +170,7 @@ gitleaks run:
 https://github.com/venkatvellapalem/DevSecOps/actions/runs/36576497068
 
 > "A secret-scanning gate caught a committed credential and blocked the
-> release. On failure, a notification job runs and writes a per-gate summary —
+> release. On failure, a notification job runs and writes a per-gate summary -
 > because the only time you need to be told is when something went wrong."
 
 ### Questions you should expect
@@ -178,18 +178,18 @@ https://github.com/venkatvellapalem/DevSecOps/actions/runs/36576497068
 **"Can't someone just merge anyway?"**
 The deploy job only runs on `main`, and it depends on all six gates. A merge
 that fails gates produces a green repo with no published image. To bypass it
-you would have to edit the workflow — which is itself a commit, reviewed, in
+you would have to edit the workflow - which is itself a commit, reviewed, in
 version control.
 
 **"What if a scanner gives a false alarm?"**
 It will, eventually. The `image-scan` gate is deliberately set to
-`ignore-unfixed: true` — it only fails on things that actually *have* a fix.
+`ignore-unfixed: true` - it only fails on things that actually *have* a fix.
 Without that, 44 unfixable operating-system findings make the gate permanently
 red, and gates that are always red get ignored. **A gate people bypass is worse
 than no gate.**
 
 **"What about the vulnerabilities it can't see?"**
-See section 9. Say so before they ask — it builds more trust than claiming the
+See section 9. Say so before they ask - it builds more trust than claiming the
 pipeline is complete.
 
 ---
@@ -200,7 +200,7 @@ Four things worth saying out loud, because they show judgement rather than
 tool-running.
 
 **1. You found and fixed ten defects in the lab brief.** The original spec had
-two gates that could *never* pass — one from 44 unfixable base-image CVEs, one
+two gates that could *never* pass - one from 44 unfixable base-image CVEs, one
 from a lint rule its own sample code always triggers. A gate that cannot pass
 teaches people to bypass gates.
 
@@ -209,12 +209,12 @@ red, same commit. That single fact is the difference between "I wired up three
 scanners" and "I understand why three."
 
 **3. You fixed a real supply-chain flaw in the brief.** The original pipeline
-rebuilt the image inside the deploy job — so it scanned artifact A and shipped
+rebuilt the image inside the deploy job - so it scanned artifact A and shipped
 artifact B. Yours builds once, passes the image between jobs, and publishes
 those exact bytes. Verifiable by digest.
 
 **4. You hardened the pipeline itself.** The brief's workflow used
-`trivy-action@master` — an unpinned third-party action with access to your
+`trivy-action@master` - an unpinned third-party action with access to your
 token. Yours is pinned to `v0.36.0`. In a project about supply-chain security,
 that matters.
 
@@ -274,7 +274,7 @@ git push        # watch three gates go red and deploy skip
 | **shift left** | Move security checks earlier, to where they're cheap. A bug caught at commit costs minutes; in production it costs an incident. |
 | **image / container** | Your app plus everything it needs, frozen into one file. |
 | **digest** | A fingerprint (`sha256:...`) of exact image bytes. Two images with the same digest are byte-identical. |
-| **GHCR** | GitHub Container Registry — where the approved image is stored. |
+| **GHCR** | GitHub Container Registry - where the approved image is stored. |
 | **fail-fast** | Stop at the first problem instead of carrying it forward. |
 | **provenance** | Being able to prove an artifact is the one that was checked. |
 
@@ -290,7 +290,7 @@ Say this before you're asked.
   access control, business-logic abuse. Scanners see patterns, not intent.
 - **Configuration drift.** Nothing enforces that production matches the repo.
 - **Time.** The vulnerability database updates continuously. **The same commit
-  can pass today and fail next month with no code change** — run 2 demonstrated
+  can pass today and fail next month with no code change** - run 2 demonstrated
   exactly this. A green run is a statement about a moment, not forever.
 - **Your judgement.** Nothing here tells you the design is right.
 
@@ -321,11 +321,11 @@ Container hardening already applied: non-root (uid 10001), `cap_drop: ALL`,
 
 ## 11. If you want to go further
 
-- **Signed images** (cosign) — prove the image came from your pipeline, not just
+- **Signed images** (cosign) - prove the image came from your pipeline, not just
   that it has the right digest.
-- **SBOM generation** (`syft`) — a full ingredient list for each build.
-- **Dependabot** — automated pull requests when a dependency has a CVE. Turns
+- **SBOM generation** (`syft`) - a full ingredient list for each build.
+- **Dependabot** - automated pull requests when a dependency has a CVE. Turns
   the red gate into a fix you can merge.
-- **Branch protection** — make the gates required checks on `main`, so a PR
+- **Branch protection** - make the gates required checks on `main`, so a PR
   cannot merge while they're red.
-- **Pin actions by SHA, not tag** — a tag can be moved; a SHA cannot.
+- **Pin actions by SHA, not tag** - a tag can be moved; a SHA cannot.

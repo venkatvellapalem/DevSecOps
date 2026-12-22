@@ -41,7 +41,7 @@ def shade(el, fill):
 
 
 def left_bar(el, color="2563EB", size=18):
-    """Thick coloured bar down the left edge of a paragraph — used for callouts."""
+    """Thick coloured bar down the left edge of a paragraph - used for callouts."""
     pr = el._p.get_or_add_pPr()
     bd = OxmlElement("w:pBdr")
     left = OxmlElement("w:left")

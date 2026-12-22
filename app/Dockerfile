@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---------------------------------------------------------------------------
-# stage 1 — build: resolve deps and produce wheels
+# stage 1 - build: resolve deps and produce wheels
 # ---------------------------------------------------------------------------
 FROM python:3.11-slim AS build
 WORKDIR /build
@@ -9,7 +9,7 @@ COPY requirements.txt .
 RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt
 
 # ---------------------------------------------------------------------------
-# stage 2 — runtime: only the app and its wheels, no compiler, no pip cache
+# stage 2 - runtime: only the app and its wheels, no compiler, no pip cache
 # ---------------------------------------------------------------------------
 FROM python:3.11-slim AS runtime
 

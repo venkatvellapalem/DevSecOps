@@ -37,19 +37,19 @@ def build_guide():
     d = new()
     cover(d, "Build guide", "Secure DevOps Pipeline",
           "Build a CI/CD pipeline where a security failure makes shipping impossible",
-          [("Project", "BCSSL Cybersecurity Lab Series — Project 15"),
+          [("Project", "BCSSL Cybersecurity Lab Series - Project 15"),
            ("Difficulty", "Intermediate to Advanced"),
            ("Duration", "8 to 10 hours across two sessions"),
            ("Prerequisite", "Basic Git. Docker is taught inline."),
            ("Result", "Six automated gates, one locked door, verifiable proof")])
 
     toc(d, [("1", "What you are building"), ("2", "Prerequisites"),
-            ("3", "Phase 1 — the application"), ("4", "Phase 2 — the container"),
-            ("5", "Phase 3 — the pipeline, one gate at a time"),
-            ("6", "Phase 4 — the gate itself"), ("7", "Phase 5 — publish"),
-            ("8", "Phase 6 — prove the gates actually work"),
-            ("9", "Phase 7 — deploy on your own hardware"),
-            ("10", "Phase 8 — make it reusable"),
+            ("3", "Phase 1 - the application"), ("4", "Phase 2 - the container"),
+            ("5", "Phase 3 - the pipeline, one gate at a time"),
+            ("6", "Phase 4 - the gate itself"), ("7", "Phase 5 - publish"),
+            ("8", "Phase 6 - prove the gates actually work"),
+            ("9", "Phase 7 - deploy on your own hardware"),
+            ("10", "Phase 8 - make it reusable"),
             ("11", "Ten defects in the original brief"), ("12", "Verification checklist"),
             ("13", "Where to go next")])
 
@@ -76,12 +76,12 @@ def build_guide():
 
     # 2
     h1(d, "2", "Prerequisites")
-    bullet(d, "a free GitHub account (Actions is free for public repositories)", bold_lead="GitHub account — ")
-    bullet(d, "none. You will write roughly 35 lines of Python.", bold_lead="Python locally — ")
+    bullet(d, "a free GitHub account (Actions is free for public repositories)", bold_lead="GitHub account - ")
+    bullet(d, "none. You will write roughly 35 lines of Python.", bold_lead="Python locally - ")
     bullet(d, "optional. GitHub's runners have Docker preinstalled, which is where the pipeline actually runs.",
-           bold_lead="Docker locally — ")
+           bold_lead="Docker locally - ")
     bullet(d, "none, until Phase 7. The pipeline does not need one to prove itself.",
-           bold_lead="A server — ")
+           bold_lead="A server - ")
     callout(d, "A note on local tools",
             "A very common mistake is installing every scanner locally before starting. You do not "
             "need to. Every gate in this guide runs on GitHub's runners. Install tools locally only "
@@ -89,7 +89,7 @@ def build_guide():
             FILL_AMBER, "D97706", AMBER)
 
     # 3
-    h1(d, "3", "Phase 1 — the application")
+    h1(d, "3", "Phase 1 - the application")
     para(d, "The application is deliberately tiny. It is not the point; it exists so the pipeline "
             "has something real to build, scan and ship. Create these three files in a new folder "
             "called app/.")
@@ -112,9 +112,9 @@ def build_guide():
             "any .env or credential file from the very first commit.")
 
     # 4
-    h1(d, "4", "Phase 2 — the container")
+    h1(d, "4", "Phase 2 - the container")
     para(d, "A container image is your application plus everything it needs, frozen into one file. "
-            "Wherever you open it, the contents are identical. That property — immutable artifact — "
+            "Wherever you open it, the contents are identical. That property - immutable artifact - "
             "is what makes the later provenance claims possible.")
     h3(d, "app/Dockerfile")
     code(d, ["# syntax=docker/dockerfile:1", "",
@@ -142,20 +142,20 @@ def build_guide():
            ["USER appuser", "the fix for hadolint's DL3002 rule in the next phase"]])
 
     # 5
-    h1(d, "5", "Phase 3 — the pipeline, one gate at a time")
+    h1(d, "5", "Phase 3 - the pipeline, one gate at a time")
     callout(d, "Add one gate at a time",
             "Resist building all six at once. Add a gate, push, confirm it fails on your planted "
             "problem, fix it, confirm it passes. A gate you never saw fail is a gate you are "
             "trusting on faith.", FILL_AMBER, "D97706", AMBER)
 
-    h3(d, "Step 1 — build only")
+    h3(d, "Step 1 - build only")
     para(d, "Create .github/workflows/security.yml and get a build running. Nothing else.")
     code(d, ["name: Security gates", "on: [push, pull_request]", "permissions:",
              "  contents: read", "jobs:", "  build:", "    runs-on: ubuntu-latest",
              "    steps:", "      - uses: actions/checkout@v4",
              "      - run: docker build --tag scan-target:${{ github.sha }} ./app"])
 
-    h3(d, "Step 2 — hadolint (the Dockerfile)")
+    h3(d, "Step 2 - hadolint (the Dockerfile)")
     para(d, "Add this job. It has no needs:, so it runs in parallel with the build and fails in "
             "seconds rather than after a two-minute image build.")
     code(d, ["  hadolint:", "    runs-on: ubuntu-latest", "    steps:",
@@ -167,7 +167,7 @@ def build_guide():
             "teaches people to route around the gate. At warning it still catches what matters: "
             "DL3002 (running as root) and DL3007 (an unpinned base image).")
 
-    h3(d, "Step 3 — sast (Bandit)")
+    h3(d, "Step 3 - sast (Bandit)")
     code(d, ["  sast:", "    runs-on: ubuntu-latest", "    needs: build", "    steps:",
              "      - uses: actions/checkout@v4",
              "      - uses: actions/setup-python@v5",
@@ -185,7 +185,7 @@ def build_guide():
     para(d, "Bandit reports this as B602. That is remote code execution: ?cmd=... runs as your "
             "container user. Record the failure, then delete the endpoint.")
 
-    h3(d, "Step 4 — sca (pip-audit)")
+    h3(d, "Step 4 - sca (pip-audit)")
     code(d, ["  sca:", "    runs-on: ubuntu-latest", "    needs: build", "    steps:",
              "      - uses: actions/checkout@v4",
              "      - uses: actions/setup-python@v5",
@@ -195,7 +195,7 @@ def build_guide():
     para(d, "This should fail immediately on the pinned-old requirements. Expect dozens of "
             "findings across several packages, not one.")
 
-    h3(d, "Step 5 — gitleaks (secrets)")
+    h3(d, "Step 5 - gitleaks (secrets)")
     code(d, ["  gitleaks:", "    runs-on: ubuntu-latest", "    steps:",
              "      - uses: actions/checkout@v4",
              "      - run: |",
@@ -206,7 +206,7 @@ def build_guide():
             "with that will show you a pass and teach you the wrong lesson. Use a high-entropy "
             "string in a variable named like PASSWORD or API_SECRET.", FILL_AMBER, "D97706", AMBER)
 
-    h3(d, "Step 6 — image-scan (Trivy)")
+    h3(d, "Step 6 - image-scan (Trivy)")
     code(d, ["  image-scan:", "    runs-on: ubuntu-latest", "    needs: build", "    steps:",
              "      - uses: actions/checkout@v4",
              "      - run: docker build --tag scan-target:${{ github.sha }} ./app",
@@ -219,7 +219,7 @@ def build_guide():
             "44 unfixable findings against 12 fixable ones. Fail on what you can actually fix.")
 
     # 6
-    h1(d, "6", "Phase 4 — the gate itself")
+    h1(d, "6", "Phase 4 - the gate itself")
     para(d, "Now wire it together. Add a deploy job that declares every gate, and give it the "
             "permission it needs.")
     code(d, ["  deploy:", "    runs-on: ubuntu-latest",
@@ -248,7 +248,7 @@ def build_guide():
              "    steps:", "      - run: echo \"Deployment blocked\" >> \"$GITHUB_STEP_SUMMARY\""])
 
     # 7
-    h1(d, "7", "Phase 5 — publish")
+    h1(d, "7", "Phase 5 - publish")
     para(d, "Push to main with everything passing. The deploy job should run, push to GHCR, and "
             "write the image reference to the run summary. That reference, including its digest, "
             "is your provenance link.")
@@ -259,7 +259,7 @@ def build_guide():
             FILL_RED, "B91C1C", RED)
 
     # 8
-    h1(d, "8", "Phase 6 — prove the gates actually work")
+    h1(d, "8", "Phase 6 - prove the gates actually work")
     para(d, "This is the deliverable. Capture both halves.")
     table(d, ["Run", "State", "Expected result"],
           [["Run 1", "vulnerable dependency and code", "sast, sca and image-scan fail; deploy skipped"],
@@ -274,7 +274,7 @@ def build_guide():
             "secret scanner.")
 
     # 9
-    h1(d, "9", "Phase 7 — deploy on your own hardware")
+    h1(d, "9", "Phase 7 - deploy on your own hardware")
     para(d, "Deploy by digest, not by tag. A tag such as latest is mutable: pulling it an hour "
             "later can give you different bytes than the ones that were scanned, and your provenance "
             "claim quietly becomes false.")
@@ -292,7 +292,7 @@ def build_guide():
             "is involved at any point: this project has no dependency on AWS or any specific host.")
 
     # 10
-    h1(d, "10", "Phase 8 — make it reusable")
+    h1(d, "10", "Phase 8 - make it reusable")
     para(d, "Once the pipeline works for one repository, the obvious question is how a second one "
             "gets it. Copy-paste is the wrong answer: a security fix would then have to be applied "
             "N times, and the copies drift apart silently.")
@@ -396,7 +396,7 @@ def student_guide():
     d = new()
     cover(d, "Student guide", "Secure DevOps Pipeline",
           "Every concept, term and tool in plain language",
-          [("Project", "BCSSL Cybersecurity Lab Series — Project 15"),
+          [("Project", "BCSSL Cybersecurity Lab Series - Project 15"),
            ("For", "Students new to DevOps and CI/CD"),
            ("Companion", "project_build_guide.docx and project_student_worksheet.docx"),
            ("Live dashboard", DASH)])
@@ -449,45 +449,45 @@ def student_guide():
                   "into one frozen box called a container image.",
          "Packing a school lunchbox: sandwich, apple and juice box sealed together. Wherever you "
          "open it, you get the identical lunch, regardless of whose kitchen packed it.",
-         "Immutable artifact — build once, then never modify the contents."),
+         "Immutable artifact - build once, then never modify the contents."),
         ("Hadolint", "Checks the Dockerfile, the recipe, before anything is built.",
          "Checking a cake recipe before turning on the oven. If it says 'bake at 5000 degrees', you "
          "want to hear that now.",
-         "Fail fast — catch bad configuration in seconds, not after a long build."),
+         "Fail fast - catch bad configuration in seconds, not after a long build."),
         ("SAST (Bandit)", "Static Application Security Testing. Reads the source code you wrote, "
                           "without running it, looking for dangerous patterns.",
          "An English teacher marking your essay with a red pen, spotting forbidden constructions "
          "without reading it aloud.",
-         "Shift left — catch developer mistakes at the keyboard, the earliest possible moment."),
+         "Shift left - catch developer mistakes at the keyboard, the earliest possible moment."),
         ("SCA (pip-audit)", "Software Composition Analysis. Checks the libraries you borrowed from "
                             "other people against a database of known vulnerabilities.",
          "You did not grow the lettuce; you bought it. This inspector checks the barcode against "
          "the national food recall list.",
-         "Supply chain security — your code can be flawless and a library you imported can still "
+         "Supply chain security - your code can be flawless and a library you imported can still "
          "be the problem."),
         ("Gitleaks", "Scans files and commit history for secrets: API keys, passwords, tokens.",
          "Checking your backpack before leaving the house, to be sure you did not tape your house "
          "keys to your diary.",
-         "Secret governance — credentials belong in a vault, never in a repository."),
+         "Secret governance - credentials belong in a vault, never in a repository."),
         ("Image scan (Trivy)", "Scans the finished container: operating system packages, language "
                                "packages, and everything the base image brought along.",
          "Airport baggage X-ray. The officer does not read your packing list; the suitcase goes "
          "through the machine.",
-         "Defence in depth — it is the only gate that sees the object you actually ship."),
+         "Defence in depth - it is the only gate that sees the object you actually ship."),
         ("Deploy", "Publishes the approved image to a registry. This is not a gate; it is the "
                    "treasure behind the gates.",
          "The delivery truck at the end of the conveyor belt, behind the locked door.",
          "The gate must be the dependency graph, not a review step."),
         ("Notify", "Runs only when something failed, and tells a human.",
          "An alarm that is silent while everything is fine and screams the moment a gate shuts.",
-         "Observability — a red run nobody is told about is a red run nobody fixes."),
+         "Observability - a red run nobody is told about is a red run nobody fixes."),
         ("Artifact", "The tangible thing produced by a build. Here, the container image.",
          "The lunchbox itself, not the recipe.",
          "Immutable artifact."),
         ("Digest", "A long fingerprint such as sha256:0a8d320d..., derived from the exact bytes.",
          "A fingerprint. Two people can both be called Alex (like a tag called latest), but only "
          "one has each fingerprint. Change a single character and the fingerprint changes completely.",
-         "Provenance — proof that the thing you run is the thing that was checked."),
+         "Provenance - proof that the thing you run is the thing that was checked."),
         ("Registry (GHCR)", "GitHub Container Registry. The warehouse where approved images live.",
          "The secure storeroom where the approved lunchboxes are kept until a truck collects them.",
          "Single source of truth for released artifacts."),
@@ -537,7 +537,7 @@ def student_guide():
          "commit can pass today and fail next month with no code change at all."),
     ]
     for name, body in concepts:
-        bullet(d, body, bold_lead=name + " — ")
+        bullet(d, body, bold_lead=name + " - ")
 
     h1(d, "6", "The story of the runs")
     table(d, ["Run", "What changed", "Result"],
@@ -546,11 +546,11 @@ def student_guide():
            ["3", "code and base image fixed", "all gates passed; the image was published"],
            ["4", "docs and dashboard work", "all gates passed"],
            ["5", "a planted secret on a branch", "gitleaks failed; deploy skipped; notify fired"]])
-    h2(d, "Run 1 — the vulnerable baseline")
+    h2(d, "Run 1 - the vulnerable baseline")
     bullet(d, "the app contained a deliberate remote code execution flaw")
     bullet(d, "requirements pinned ancient, vulnerable versions")
     bullet(d, "result: three gates failed and deploy was strictly blocked")
-    h2(d, "Run 2 — the eye-opener")
+    h2(d, "Run 2 - the eye-opener")
     bullet(d, "dependencies updated, so pip-audit passed")
     bullet(d, "the code flaw was untouched, so SAST failed")
     bullet(d, "Trivy failed too, on wheel and jaraco.context inside the base image")
@@ -558,11 +558,11 @@ def student_guide():
     callout(d, "This is the slide to remember",
             "sca green and image-scan red on the same commit. This is the difference between wiring "
             "up three scanners and understanding why three are needed.", FILL_GREEN, "15803D", GREEN)
-    h2(d, "Run 3 — the clean release")
+    h2(d, "Run 3 - the clean release")
     bullet(d, "the dangerous endpoint was removed from the app")
     bullet(d, "the base image build tooling was stripped from the runtime stage")
     bullet(d, "all gates green; the image was tagged and published to GHCR with a digest")
-    h2(d, "Run 5 — the secret leak test")
+    h2(d, "Run 5 - the secret leak test")
     bullet(d, "fabricated high-entropy strings were planted on a throwaway branch")
     bullet(d, "gitleaks caught them, deploy was blocked, and the notification fired")
     bullet(d, "the branch and the fake secret were deleted after capturing evidence")
@@ -584,15 +584,15 @@ def student_guide():
     para(d, "Say this before you are asked. Volunteering the limits reads as competence; being "
             "caught not knowing them reads as the opposite.")
     bullet(d, "A clean image can still be exploited at runtime. This is a build-time check, not a "
-              "firewall and not monitoring.", bold_lead="Runtime attacks — ")
+              "firewall and not monitoring.", bold_lead="Runtime attacks - ")
     bullet(d, "Broken access control and business-logic abuse look perfectly fine to a pattern "
-              "matcher.", bold_lead="Logic flaws — ")
+              "matcher.", bold_lead="Logic flaws - ")
     bullet(d, "Nothing here enforces that production matches the repository.",
-           bold_lead="Configuration drift — ")
+           bold_lead="Configuration drift - ")
     bullet(d, "The vulnerability database updates continuously, so the same commit can pass today "
               "and fail next month with no code change. Run 2 demonstrated exactly this.",
-           bold_lead="Time — ")
-    bullet(d, "Nothing here tells you the design is right.", bold_lead="Your judgement — ")
+           bold_lead="Time - ")
+    bullet(d, "Nothing here tells you the design is right.", bold_lead="Your judgement - ")
 
     h1(d, "9", "Glossary")
     table(d, ["Term", "Meaning"],
@@ -603,15 +603,15 @@ def student_guide():
            ["Dockerfile", "the recipe for building a container image"],
            ["fail fast", "stop at the first problem rather than carrying it forward"],
            ["gate", "a check that can stop a release"],
-           ["GHCR", "GitHub Container Registry — the warehouse for images"],
+           ["GHCR", "GitHub Container Registry - the warehouse for images"],
            ["image", "an application plus everything it needs, frozen into one file"],
            ["immutable", "built once, never modified, only promoted"],
            ["least privilege", "grant only the access actually needed"],
            ["provenance", "proof that an artifact is the one that was checked"],
            ["registry", "where images are stored"],
            ["runner", "the machine that executes a workflow"],
-           ["SAST", "Static Application Security Testing — scans your source"],
-           ["SCA", "Software Composition Analysis — scans your dependencies"],
+           ["SAST", "Static Application Security Testing - scans your source"],
+           ["SCA", "Software Composition Analysis - scans your dependencies"],
            ["shift left", "move a check earlier, to where it is cheap"],
            ["workflow", "the YAML file describing what runs and in what order"]],
           widths=[1.4, 5.4])

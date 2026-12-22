@@ -19,7 +19,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/venkatvellapalem/DevSecOps/m
 ```
 
 `scan` needs Docker and nothing else. Both commands are read-only except for
-writing that one workflow file, and they never install anything into your repo —
+writing that one workflow file, and they never install anything into your repo -
 you reference our gates, you do not copy them.
 
 ---
@@ -30,7 +30,7 @@ you reference our gates, you do not copy them.
 2. Detects the Dockerfile (root, `docker/`, `app/`, `build/`), the dependency
    manifest (searches root first, then subdirectories, skipping `.git` and
    `node_modules`), and the language.
-3. Writes `.github/workflows/security-gates.yml` — a caller of the shared reusable
+3. Writes `.github/workflows/security-gates.yml` - a caller of the shared reusable
    workflow, with the inputs already filled in for your layout.
 4. Tells you what to do next, and warns you if it found a problem (no Dockerfile,
    or a non-Python language, where SAST and SCA are Python-specific).
@@ -43,8 +43,8 @@ bash <(curl -fsSL .../bin/devsecops) init --dockerfile docker/Dockerfile \
                                            --requirements requirements.txt
 ```
 
-If you would rather not pipe a script into bash — reasonable, for a security
-project — download and read it first:
+If you would rather not pipe a script into bash - reasonable, for a security
+project - download and read it first:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/venkatvellapalem/DevSecOps/main/bin/devsecops -o devsecops
@@ -54,7 +54,7 @@ chmod +x devsecops && ./devsecops init
 
 ---
 
-## Option A — write the caller by hand (same result, no script)
+## Option A - write the caller by hand (same result, no script)
 
 Prefer to see exactly what lands in your repo? The one command writes this file.
 You can create it yourself:
@@ -86,7 +86,7 @@ That is the whole integration. Push, and six gates run on your code.
 | `dockerfile` | `Dockerfile` | path to your Dockerfile |
 | `context` | `.` | Docker build context |
 | `source-path` | `.` | directory Bandit and Gitleaks scan |
-| `requirements` | *(empty)* | Python manifest for pip-audit. **Empty means the dependency gate is skipped** — and it says so loudly in the run summary rather than quietly passing |
+| `requirements` | *(empty)* | Python manifest for pip-audit. **Empty means the dependency gate is skipped** - and it says so loudly in the run summary rather than quietly passing |
 | `image-name` | `scan-target` | local tag; nothing is pushed unless you add a deploy job |
 | `severity` | `CRITICAL,HIGH` | Trivy severities that fail |
 | `ignore-unfixed` | `true` | only fail on findings that have a fix. Leave this on |
@@ -105,7 +105,7 @@ Any of them failing means your build did not pass. Add a deploy job with
 
 ---
 
-## Option B — copy the files (no dependency on this repo)
+## Option B - copy the files (no dependency on this repo)
 
 ```bash
 mkdir -p .github/workflows bin
@@ -119,7 +119,7 @@ someone else's repository.
 
 ---
 
-## Option C — run the same gates locally, before you push
+## Option C - run the same gates locally, before you push
 
 ```bash
 ./bin/devsecops-scan
@@ -137,7 +137,7 @@ Exit code is 0 or 1, so it works as a pre-push hook:
 exec ./bin/devsecops-scan
 ```
 
-Requires Docker and nothing else — every tool runs in the **same pinned container
+Requires Docker and nothing else - every tool runs in the **same pinned container
 versions CI uses**, so "it passed locally" means something.
 
 ---
@@ -146,9 +146,9 @@ versions CI uses**, so "it passed locally" means something.
 
 | gate | language-agnostic? | if not |
 |---|---|---|
-| hadolint | ✅ | — |
-| gitleaks | ✅ | — |
-| image-scan (Trivy) | ✅ | — |
+| hadolint | ✅ | - |
+| gitleaks | ✅ | - |
+| image-scan (Trivy) | ✅ | - |
 | sast (Bandit) | Python only | swap for `semgrep` (multi-language) or CodeQL |
 | sca (pip-audit) | Python only | `npm audit`, `osv-scanner`, `go list -m`, `cargo audit` |
 
@@ -166,7 +166,7 @@ that have been there for years.
 Work in this order:
 
 1. **Gitleaks first.** A committed secret is the only finding where the clock is
-   actually ticking — rotate it before you do anything else.
+   actually ticking - rotate it before you do anything else.
 2. **Fix what is cheap.** Dependency bumps are usually a one-line change.
 3. **Then check `ignore-unfixed` is on.** Without it, unfixable base-image CVEs
    make `image-scan` permanently red, and a gate that is always red gets ignored.
@@ -196,7 +196,7 @@ jobs:
 ```
 
 **Pin the ref.** `@v1` is a tag this project moves for fixes, so you get security
-updates automatically. That is a deliberate trust decision — this workflow runs in
+updates automatically. That is a deliberate trust decision - this workflow runs in
 your repository with your token. If you would rather not take updates, pin a
 commit SHA: `@45e8bd1`. Third-party actions *inside* the shared workflow are
 pinned to versions, not branches.
@@ -209,11 +209,11 @@ Tested from a separate repository
 ([`devsecops-target-test`](https://github.com/venkatvellapalem/devsecops-target-test))
 containing an unrelated Flask app. With a 12-line caller it found:
 
-- `sast` — `B602`, a request parameter reaching a shell
-- `sca` — 40 vulnerabilities across 4 packages
-- `image-scan` — fixable CVEs in the built image
-- `gitleaks`, `hadolint` — passed
-- `notify` — fired, because gates failed
+- `sast` - `B602`, a request parameter reaching a shell
+- `sca` - 40 vulnerabilities across 4 packages
+- `image-scan` - fixable CVEs in the built image
+- `gitleaks`, `hadolint` - passed
+- `notify` - fired, because gates failed
 
 `actions/checkout` inside the shared workflow checked out **the caller's** code.
 That is what makes this portable.

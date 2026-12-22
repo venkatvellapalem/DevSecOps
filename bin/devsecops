@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# bin/devsecops — one-command integration.
+# bin/devsecops - one-command integration.
 #
 #   init    wire this repository up to the shared security gates
 #   scan    run the same gates locally, right now, before you push
@@ -12,7 +12,7 @@
 #   1. detects the repository root, the Dockerfile, the dependency manifest and
 #      the language
 #   2. writes .github/workflows/security-gates.yml, a ~12-line caller of the
-#      shared reusable workflow — no scanners are installed into your repo, you
+#      shared reusable workflow - no scanners are installed into your repo, you
 #      reference ours
 #   3. tells you exactly what to do next
 #
@@ -179,7 +179,7 @@ YML
     echo "  hadolint, gitleaks and the image scan work on any language. The SAST and"
     echo "  SCA gates are Python-specific, so the SCA gate will be skipped and SAST"
     echo "  will find no Python to scan. Swap those two jobs for your ecosystem's"
-    echo "  equivalents (semgrep, npm audit / osv-scanner) — see"
+    echo "  equivalents (semgrep, npm audit / osv-scanner) - see"
     echo "  https://github.com/venkatvellapalem/DevSecOps/blob/main/docs/USE-IT-ON-YOUR-REPO.md"
     echo
     if [ -z "$DOCKERFILE" ]; then

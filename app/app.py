@@ -1,6 +1,6 @@
 """Minimal Flask service for the DevSecOps pipeline lab.
 
-RUN 3 STATE — this is the clean version. The deliberately vulnerable
+RUN 3 STATE - this is the clean version. The deliberately vulnerable
 /debug/echo endpoint from run 1 has been removed: it existed only to give
 Bandit's B602 rule something to catch, and leaving a working RCE in the repo
 after the demo is how lab code ends up in production.

@@ -1,4 +1,4 @@
-# RUN 2 — patched dependencies.
+# RUN 2 - patched dependencies.
 #
 # Every package here is current as of the run-2 commit. pip-audit reports
 # "No known vulnerabilities found" and exits 0 against this file, so the SCA

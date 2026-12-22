@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# deploy/update.sh — deploy a CI-approved image, on-prem.
+# deploy/update.sh - deploy a CI-approved image, on-prem.
 #
 # Pull-based on purpose. The obvious alternative is a self-hosted GitHub Actions
 # runner on the on-prem box, and for THIS repository that would be a serious
@@ -14,7 +14,7 @@
 #   usage:  update.sh <git-sha>
 #           update.sh --rollback
 #
-# Then, to poll every 5 minutes (optional — a manual run is fine for the lab):
+# Then, to poll every 5 minutes (optional - a manual run is fine for the lab):
 #   systemctl edit --force --full devsecops-update.service   # ExecStart=... update.sh <sha>
 set -euo pipefail
 

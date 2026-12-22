@@ -6,7 +6,7 @@
 # via $DEVSECOPS_IMAGE.
 services:
   app:
-    image: ${DEVSECOPS_IMAGE:?set DEVSECOPS_IMAGE to image@sha256:... — use deploy/update.sh}
+    image: ${DEVSECOPS_IMAGE:?set DEVSECOPS_IMAGE to image@sha256:... - use deploy/update.sh}
     restart: unless-stopped
     ports:
       - "5000:5000"

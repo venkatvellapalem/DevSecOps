@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# infra/ec2-bootstrap.sh — legacy wrapper for infra/host-bootstrap.sh
+# infra/ec2-bootstrap.sh - legacy wrapper for infra/host-bootstrap.sh
 #
 # NOTE: EC2 is NOT mandatory for this project.
 # This project runs entirely on GitHub Actions, publishes to GHCR, and can run

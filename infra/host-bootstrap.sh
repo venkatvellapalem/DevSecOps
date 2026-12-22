@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# infra/host-bootstrap.sh — generic host preparation for Ubuntu / Debian Linux
+# infra/host-bootstrap.sh - generic host preparation for Ubuntu / Debian Linux
 # (Works on any on-prem server, local Linux/WSL2 VM, or optional cloud instance)
 #
 # What this script configures:

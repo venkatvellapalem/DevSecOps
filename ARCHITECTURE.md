@@ -4,7 +4,7 @@
 
 A CI/CD pipeline that builds a container image, runs five automated security
 gates against it, and **only publishes it if all six upstream jobs pass**. The gate is not a
-report someone reads later — it is the job dependency graph.
+report someone reads later - it is the job dependency graph.
 
 ![DevSecOps Architecture Diagram](docs/architecture.png)
 
@@ -37,7 +37,7 @@ GHCR  →  Any container host (Local / On-prem / Cloud) pulls the scanned digest
 If the runtime host built the image that got deployed, CI would scan build A and the box
 would run build B. The scan would be theatre. So: build exactly once, pass the
 image between jobs as an artifact, and publish only those bytes. Provenance is
-checkable — the digest CI pushed (`sha256:0a8d320d…`) is the digest the host
+checkable - the digest CI pushed (`sha256:0a8d320d…`) is the digest the host
 runs.
 
 ### `--no-index` in the runtime stage
@@ -96,7 +96,7 @@ While an EC2 `t3.small` instance was initially used as an external sandbox to te
 | notify | success (alerted) | success (alerted) | skipped | **success** (alerted) |
 
 Run 2 is the crucial finding: `sca` green while `image-scan` stayed red. The two
-are not redundant — Trivy caught base-image packages that `pip-audit` cannot
+are not redundant - Trivy caught base-image packages that `pip-audit` cannot
 see, because they are not in `requirements.txt`. Run 5 proves that committed credentials
 are intercepted by Gitleaks and physically block deployment.
 

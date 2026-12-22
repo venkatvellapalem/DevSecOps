@@ -58,7 +58,7 @@ def worksheet():
     d = new()
     cover(d, "Student worksheet", "Secure DevOps Pipeline",
           "Assess your understanding of the pipeline you built",
-          [("Project", "BCSSL Cybersecurity Lab Series — Project 15"),
+          [("Project", "BCSSL Cybersecurity Lab Series - Project 15"),
            ("Total marks", "100"),
            ("Time", "Approximately 90 minutes, plus the hands-on section"),
            ("Name", "_______________________________________"),
@@ -81,7 +81,7 @@ def worksheet():
 
     # ---- A
     h1(d, "A", "Concepts")
-    marks(d, "20 marks — 2 marks each")
+    marks(d, "20 marks - 2 marks each")
 
     q(d, 1, "What do the letters S, A, S and T stand for, and what kind of thing does that gate "
             "inspect? What can it not see?", 2)
@@ -149,7 +149,7 @@ def worksheet():
 
     # ---- C
     h1(d, "C", "Hands-on: break a gate")
-    marks(d, "25 marks — this section requires you to run the pipeline")
+    marks(d, "25 marks - this section requires you to run the pipeline")
 
     callout(d, "Safety rule",
             "Never push a real credential, key or password to test a secret scanner. Use a random "
@@ -157,7 +157,7 @@ def worksheet():
             "Pushing a real secret to a public repository is a security incident, not an exercise.",
             FILL_RED, "B91C1C", RED)
 
-    h3(d, "Task C1 — reproduce the failure (10 marks)")
+    h3(d, "Task C1 - reproduce the failure (10 marks)")
     numbered(d, "Clone the repository and create a branch.")
     numbered(d, "Restore the vulnerable state (the student guide explains how).")
     numbered(d, "Faster feedback: run ./bin/devsecops-scan first, and note which gates fail before "
@@ -171,7 +171,7 @@ def worksheet():
            ["deploy", "", ""], ["notify", "", ""]],
           widths=[1.1, 1.6, 3.6])
 
-    h3(d, "Task C2 — plant a secret (8 marks)")
+    h3(d, "Task C2 - plant a secret (8 marks)")
     numbered(d, "On the same branch, add a file containing a fabricated high-entropy string in a "
                 "variable named something like API_SECRET.")
     numbered(d, "Push and record what the gitleaks gate reports.")
@@ -179,7 +179,7 @@ def worksheet():
 
     answer_lines(d, 4)
 
-    h3(d, "Task C3 — fix and verify (7 marks)")
+    h3(d, "Task C3 - fix and verify (7 marks)")
     numbered(d, "Fix every failure you introduced.")
     numbered(d, "Push and confirm the pipeline goes green and deploy publishes.")
     numbered(d, "Record the image reference and digest from the run summary.")
@@ -218,7 +218,7 @@ def worksheet():
 
     # ---- E
     h1(d, "E", "Challenge")
-    marks(d, "15 marks — open-ended")
+    marks(d, "15 marks - open-ended")
 
     q(d, 21, "The pipeline's SAST and SCA gates are Python-specific. Describe exactly which parts of "
              "the workflow you would change to support a Node.js application, and which parts would "
@@ -272,7 +272,7 @@ def solutions():
     d = new()
     cover(d, "Solutions", "Secure DevOps Pipeline",
           "Model answers for the student worksheet",
-          [("Project", "BCSSL Cybersecurity Lab Series — Project 15"),
+          [("Project", "BCSSL Cybersecurity Lab Series - Project 15"),
            ("Total marks", "100"),
            ("Note", "Answers are model answers, not the only correct answers."),
            ("Companion", "project_student_worksheet.docx")])
@@ -283,7 +283,7 @@ def solutions():
             "response would make rather than a single expected sentence.", FILL_BLUE, "1D4ED8")
 
     # ---- A
-    h1(d, "A", "Concepts — model answers")
+    h1(d, "A", "Concepts - model answers")
     marks(d, "20 marks")
 
     answers = [
@@ -335,7 +335,7 @@ def solutions():
                  (text, {"size": 10.5})], after=8)
 
     # ---- B
-    h1(d, "B", "Reading the pipeline — model answers")
+    h1(d, "B", "Reading the pipeline - model answers")
     marks(d, "20 marks")
 
     rich(d, [("Q11  ", {"bold": True, "color": BLUE, "size": 10.5}),
@@ -383,10 +383,10 @@ def solutions():
     d.add_page_break()
 
     # ---- C
-    h1(d, "C", "Hands-on — expected outcomes")
-    marks(d, "25 marks — award marks for observation and explanation, not for the pipeline being green")
+    h1(d, "C", "Hands-on - expected outcomes")
+    marks(d, "25 marks - award marks for observation and explanation, not for the pipeline being green")
 
-    h3(d, "Task C1 — expected result (10 marks)")
+    h3(d, "Task C1 - expected result (10 marks)")
     table(d, ["Gate", "Expected", "Why"],
           [["build", "pass", "the image builds; the flaws are not build errors"],
            ["hadolint", "pass", "the sample Dockerfile is clean at warning level"],
@@ -402,7 +402,7 @@ def solutions():
               "fail; it never started. Full marks require the student to notice and state that "
               "distinction.", {"size": 10})], after=8)
 
-    h3(d, "Task C2 — expected result (8 marks)")
+    h3(d, "Task C2 - expected result (8 marks)")
     bullet(d, "gitleaks fails with a rule such as generic-api-key, and reports the file and line.")
     bullet(d, "Because it fails, deploy is skipped even if every other gate passed.")
     bullet(d, "The notify job fires, because if: failure() is now satisfied.")
@@ -416,7 +416,7 @@ def solutions():
             "testing with AKIAIOSFODNN7EXAMPLE produces a misleading pass.",
             FILL_AMBER, "D97706", AMBER)
 
-    h3(d, "Task C3 — expected result (7 marks)")
+    h3(d, "Task C3 - expected result (7 marks)")
     bullet(d, "sast fixed by removing the vulnerable endpoint or replacing shell=True with the "
               "argv form")
     bullet(d, "sca fixed by updating every pinned package in requirements.txt")
@@ -432,7 +432,7 @@ def solutions():
     d.add_page_break()
 
     # ---- D
-    h1(d, "D", "Analysis — model answers")
+    h1(d, "D", "Analysis - model answers")
     marks(d, "20 marks")
 
     rich(d, [("Q16  ", {"bold": True, "color": BLUE, "size": 10.5}),
@@ -485,8 +485,8 @@ def solutions():
     d.add_page_break()
 
     # ---- E
-    h1(d, "E", "Challenge — model answers")
-    marks(d, "15 marks — open-ended; award for specificity and justification")
+    h1(d, "E", "Challenge - model answers")
+    marks(d, "15 marks - open-ended; award for specificity and justification")
 
     rich(d, [("Q21  ", {"bold": True, "color": BLUE, "size": 10.5}),
              ("Change the sast job to use a multi-language scanner such as Semgrep, or swap Bandit "

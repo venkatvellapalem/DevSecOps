@@ -1,8 +1,31 @@
+<div align="center">
+
 # Secure DevOps Pipeline
 
-A reusable GitHub Actions security workflow for containerized Python applications. The project builds an image, runs five security scanners, and publishes the approved artifact to GitHub Container Registry after the required jobs pass.
+Reusable GitHub Actions gates that scan a Python container five ways and publish the image only when every required check passes.
 
-[Dashboard](https://venkatvellapalem.github.io/DevSecOps/) | [Architecture](ARCHITECTURE.md) | [Adoption guide](docs/USE-IT-ON-YOUR-REPO.md) | [Actions](https://github.com/venkatvellapalem/DevSecOps/actions)
+[![Last commit](https://img.shields.io/github/last-commit/venkatvellapalem/DevSecOps?style=flat-square&color=2463EB)](https://github.com/venkatvellapalem/DevSecOps/commits/main)
+
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-1D7FC4?style=flat-square&logo=docker&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Trivy](https://img.shields.io/badge/Trivy-1277A8?style=flat-square&logo=trivy&logoColor=white) ![Gitleaks](https://img.shields.io/badge/Gitleaks-6B4FBB?style=flat-square) ![Bandit](https://img.shields.io/badge/Bandit-7A5C00?style=flat-square) ![Hadolint](https://img.shields.io/badge/Hadolint-1F6F8B?style=flat-square)
+
+<a href="https://venkatvellapalem.github.io/DevSecOps/"><img src="https://img.shields.io/badge/Dashboard-2463EB?style=for-the-badge" alt="Dashboard" height="28"></a>
+<a href="docs/USE-IT-ON-YOUR-REPO.md"><img src="https://img.shields.io/badge/Adoption%20guide-14243D?style=for-the-badge" alt="Adoption guide" height="28"></a>
+<a href="ARCHITECTURE.md"><img src="https://img.shields.io/badge/Architecture-14243D?style=for-the-badge" alt="Architecture" height="28"></a>
+
+</div>
+
+## How it works
+
+```mermaid
+flowchart LR
+  P["Push"] --> B["Build image"]
+  P --> S["Lint, code, dependency<br/>and secret scans"]
+  B --> T["Image scan"]
+  S --> G{"All required<br/>checks pass?"}
+  T --> G
+  G -->|"Yes, on main"| R["Publish to GHCR"]
+  G -->|"No"| X["Blocked"]
+```
 
 ## Security checks
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# devsecops-scan — run the same gates as the CI pipeline, locally, before you push.
+# devsecops-scan - run the same gates as the CI pipeline, locally, before you push.
 #
 # Exists because waiting four minutes for CI to tell you about a lint error is a
 # bad feedback loop, and because a developer who cannot reproduce a gate locally
@@ -82,7 +82,7 @@ if skipped hadolint; then
 elif [ ! -f "$DOCKERFILE" ]; then
   record "hadolint" "SKIP" "no $DOCKERFILE"
 else
-  echo ">> hadolint — linting $DOCKERFILE"
+  echo ">> hadolint - linting $DOCKERFILE"
   # The hadolint image ships no ENTRYPOINT, only a default CMD of `hadolint -`.
   # Passing flags alone therefore *replaces* that command and docker tries to
   # exec "--failure-threshold" as a binary. The word `hadolint` has to be given
@@ -99,7 +99,7 @@ fi
 if skipped sast; then
   record "sast" "SKIP" "excluded with --skip"
 else
-  echo ">> sast — Bandit on $SOURCE"
+  echo ">> sast - Bandit on $SOURCE"
   if out=$(docker run --rm -v "$PWD:/src:ro" -w /src "$PY_IMG" sh -c \
       "pip install -q bandit 2>/dev/null && bandit -r '$SOURCE' -lll -f screen" 2>&1); then
     record "sast" "PASS" "no High severity findings"
@@ -114,9 +114,9 @@ fi
 if skipped sca; then
   record "sca" "SKIP" "excluded with --skip"
 elif [ -z "$REQUIREMENTS" ]; then
-  record "sca" "SKIP" "no requirements file — this is a gap, not a pass"
+  record "sca" "SKIP" "no requirements file - this is a gap, not a pass"
 else
-  echo ">> sca — pip-audit on $REQUIREMENTS"
+  echo ">> sca - pip-audit on $REQUIREMENTS"
   if out=$(docker run --rm -v "$PWD:/src:ro" -w /src "$PY_IMG" sh -c \
       "pip install -q pip-audit 2>/dev/null && pip-audit -r '$REQUIREMENTS'" 2>&1); then
     record "sca" "PASS" "no known vulnerabilities"
@@ -130,7 +130,7 @@ fi
 if skipped gitleaks; then
   record "gitleaks" "SKIP" "excluded with --skip"
 else
-  echo ">> gitleaks — scanning for committed secrets"
+  echo ">> gitleaks - scanning for committed secrets"
   if out=$(docker run --rm -v "$PWD:/repo" "$GITLEAKS_IMG" detect --source=/repo --no-git --redact -v 2>&1); then
     record "gitleaks" "PASS" "no leaks found"
   else
@@ -145,10 +145,10 @@ if [ "$BUILD_IMAGE" = "0" ]; then
 elif [ ! -f "$DOCKERFILE" ]; then
   record "image-scan" "SKIP" "no $DOCKERFILE"
 else
-  echo ">> build — $IMAGE"
+  echo ">> build - $IMAGE"
   if docker build --file "$DOCKERFILE" --tag "$IMAGE" "$CONTEXT" >/tmp/devsecops-build.log 2>&1; then
     record "build" "PASS" "image built"
-    echo ">> image-scan — Trivy ($SEVERITY, ignore-unfixed=$IGNORE_UNFIXED)"
+    echo ">> image-scan - Trivy ($SEVERITY, ignore-unfixed=$IGNORE_UNFIXED)"
     if out=$(docker run --rm -v /var/run/docker.sock:/var/run/docker.sock "$TRIVY_IMG" \
         image --severity "$SEVERITY" --ignore-unfixed="$IGNORE_UNFIXED" --no-progress "$IMAGE" 2>&1); then
       record "image-scan" "PASS" "no fixable $SEVERITY findings"

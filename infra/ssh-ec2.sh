@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# infra/ssh-ec2.sh — Optional helper for remote EC2 test environments only.
+# infra/ssh-ec2.sh - Optional helper for remote EC2 test environments only.
 #
 # NOTE: EC2 is NOT mandatory for this project.
 # The DevSecOps pipeline and deployments run locally or on any server with Docker.
@@ -60,7 +60,7 @@ for port in $PORTS; do
 
   # No pruning on purpose. This workstation has two uplinks and the echo
   # services do not reliably report both, so "not seen this second" does not
-  # mean "not needed" — pruning here revokes a rule that is needed moments
+  # mean "not needed" - pruning here revokes a rule that is needed moments
   # later. Rules are cheap; a locked-out shell is not. Prune by hand if the
   # group ever grows. (The durable fix is SSM and no inbound 22 at all.)
 done

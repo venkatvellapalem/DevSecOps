@@ -48,7 +48,7 @@ Policies break under pressure, deadlines, and human fatigue. This architecture r
 * **Least Privilege Isolation:**
   * Global permissions are locked down: `permissions: contents: read`.
   * The `GITHUB_TOKEN` cannot write to packages or modify repository settings.
-  * Only the `deploy` job explicitly escalates `packages: write`—and only for itself during publication.
+  * Only the `deploy` job explicitly escalates `packages: write`-and only for itself during publication.
 * **Fail-Fast Parallelism:** Non-dependent jobs (`build`, `hadolint`, `gitleaks`) launch concurrently at the start of the run. A flawed Dockerfile fails in ~5 seconds rather than waiting for image generation.
 
 ### Plane 3: Security Inspection Gate Plane
